@@ -1,0 +1,31 @@
+{
+  "name": "@_unit/web-extension",
+  "version": "1.0.0",
+  "description": "Run Unit inside any website.",
+  "scripts": {
+    "build": "npm run build:content && npm run build:background && npm run build:popup",
+    "build:content": "esbuild src/content.ts --bundle --outfile=dist/content.js --format=iife --platform=browser --target=chrome114 --sourcemap",
+    "build:background": "esbuild src/background.ts --bundle --outfile=dist/background.js --format=iife --platform=browser --target=chrome114 --sourcemap",
+    "build:popup": "esbuild src/popup.ts --bundle --outfile=dist/popup.js --format=iife --platform=browser --target=chrome114 --sourcemap"
+  },
+  "author": "admin@ioun.it",
+  "license": "MIT",
+  "dependencies": {
+    "@_unit/unit": "1.0.160"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/typescript-estree": "8.75.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "8.3.0",
+    "eslint-plugin-prettier": "3.4.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "prettier": "3.2.5",
+    "prettier-plugin-organize-imports": "3.2.3",
+    "typescript": "5.5.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
